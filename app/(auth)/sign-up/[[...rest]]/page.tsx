@@ -1,0 +1,18 @@
+import { SignUp } from '@clerk/nextjs'
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  title: 'Sign up',
+  description: 'Create a Nextflow account',
+}
+
+export default function SignUpPage() {
+  return (
+    <SignUp
+      routing="path"
+      path="/sign-up"
+      signInUrl="/sign-in"
+      forceRedirectUrl="/workflow"
+    />
+  )
+}
