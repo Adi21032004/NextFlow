@@ -1,8 +1,9 @@
 
 import { prisma } from "@/lib/db";
 import { auth } from "@clerk/nextjs/server";
+import { NextRequest } from "next/server";
 
-export async function POST(req: Request) {
+export async function POST(req: NextRequest) {
   const { userId } = await auth();
   if (!userId) return new Response("Unauthorized", { status: 401 });
 
@@ -34,16 +35,17 @@ export async function GET() {
 
 
 export async function PUT(
-  req: Request,
-  { params }: { params: { id: string } }
+  req: NextRequest,
+  context: { params: Promise<{ id: string }> }
 ) {
   const { userId } = await auth();
   if (!userId) return new Response("Unauthorized", { status: 401 });
 
   const body = await req.json();
+  const { id } = await context.params;
 
   const updated = await prisma.workflow.update({
-    where: { id: params.id },
+    where: { id },
     data: {
       nodes: body.nodes,
       edges: body.edges,
